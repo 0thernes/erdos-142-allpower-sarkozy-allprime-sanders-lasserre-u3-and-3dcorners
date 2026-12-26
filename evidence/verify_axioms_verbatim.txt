@@ -1,0 +1,137 @@
+'Wave8Apex.AllPowerSarkozyCrown.furstenberg_sarkozy_all_k_quantitative_Z' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Wave8Apex.AllPowerSarkozyCrown.furstenberg_sarkozy_all_k_density_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Wave8Apex.AllPowerSarkozyCrown.furstenberg_sarkozy_cubic_Z' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wave8Apex.AllPowerSarkozyCrown.furstenberg_sarkozy_quartic_Z' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Wave8Apex.AllPowerWeylArcs.weyl_all_k_minor_arc_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wave8Apex.AllPrimeSandersBogolyubov.sanders_quasipolynomial_bogolyubov_ruzsa_fp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Wave8Apex.AllPrimeMeshulam.meshulam_1995_r3_fpn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wave8Apex.AllPrimeFreimanRuzsaAndU3.ruzsa_triangle_inequality_fp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Wave8Apex.AllPrimeFreimanRuzsaAndU3.petridis_lemma_fp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wave8Apex.AllPrimeFreimanRuzsaAndU3.plunnecke_ruzsa_fp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wave8Apex.AllPrimeFreimanRuzsaAndU3.ruzsa_covering_lemma_fp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wave8Apex.AllPrimeFreimanRuzsaAndU3.sanders_quasipolynomial_freiman_ruzsa_fp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Wave8Apex.AllPrimeFreimanRuzsaAndU3.op13_quasipolynomial_u3_linearization_fp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Wave8Apex.AllPrimeFreimanRuzsaAndU3.op13_odd_prime_quadratic_phase_integration' depends on axioms: [propext,
+ Quot.sound]
+'Wave8Apex.AllPrimeFreimanRuzsaAndU3.op13_f5_u3_linearization_and_quadratic_phase' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Wave8Apex.LasserreMomentU3Bridge.lp1_kap_exact_all_k_all_prime' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Wave8Apex.LasserreMomentU3Bridge.sa_k_blindness_all_k_all_prime' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Wave8Apex.LasserreMomentU3Bridge.sos2_kap_upper_all_k_all_prime' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Wave8Apex.LasserreMomentU3Bridge.sos2_kap_exact_witness_all_k_all_prime' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Wave8Apex.LasserreMomentU3Bridge.convex_hierarchy_strict_separation_all_k_all_prime' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Wave8Apex.LasserreMomentU3Bridge.gowers_u2_le_u3_zp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wave8Apex.LasserreMomentU3Bridge.gvn_3pt_u2_zp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wave8Apex.LasserreMomentU3Bridge.gvn_4pt_u3_zp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wave8Apex.LasserreMomentU3Bridge.lasserre_deg3_4ap_forces_u2_zp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Wave8Apex.LasserreMomentU3Bridge.lasserre_deg4_5ap_forces_u3_zp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Wave8Apex.All1Mod4ShannonAnd3DCorners.bohmanD8Code_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wave8Apex.All1Mod4ShannonAnd3DCorners.shannon_d8_beats_hales_all_1mod4' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Wave8Apex.All1Mod4ShannonAnd3DCorners.shannon_d8_c105_and_7_records' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Wave8Apex.All1Mod4ShannonAnd3DCorners.corners2d_le_half_sq_of_involution' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Wave8Apex.All1Mod4ShannonAnd3DCorners.corners3d_universal_three_quarters_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Wave8Apex.All1Mod4ShannonAnd3DCorners.corners3d_five_corner_parity_obstruction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Wave8Apex.All1Mod4ShannonAnd3DCorners.corners3d_subgroup_coset_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Wave8Apex.All1Mod4ShannonAnd3DCorners.exact_corners3d_z2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wave8Apex.All1Mod4ShannonAnd3DCorners.exact_corners3d_z3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wave8Apex.All1Mod4ShannonAnd3DCorners.order4_2d_tie_vs_3d_split' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Wave8Apex.All1Mod4ShannonAnd3DCorners.corners3d_two_thirds_of_z3_subgroup' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Wave8Apex.All1Mod4ShannonAnd3DCorners.corners3d_47_64_of_z4_subgroup' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Wave8Apex.NonVacuityAndControls.control_p1_nonvacuous_cubic_and_quartic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Wave8Apex.NonVacuityAndControls.control_p1_negative_cube_diff' does not depend on any axioms
+'Wave8Apex.NonVacuityAndControls.control_p2_p3_nonvacuous_all_primes' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Wave8Apex.NonVacuityAndControls.control_p2_negative_3ap_f5' depends on axioms: [propext, Quot.sound]
+'Wave8Apex.NonVacuityAndControls.control_p4_convex_separations_concrete' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Wave8Apex.NonVacuityAndControls.control_p4_lasserre_u2_u3_witnesses_and_negative' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Wave8Apex.NonVacuityAndControls.control_p5_s3_nonabelian_corners_and_shannon_4classes' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Wave8ApexChallenge.spec_furstenberg_sarkozy_all_k_quantitative_Z' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Wave8ApexChallenge.spec_furstenberg_sarkozy_all_k_density_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Wave8ApexChallenge.spec_furstenberg_sarkozy_cubic_and_quartic_Z' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Wave8ApexChallenge.spec_sanders_quasipolynomial_bogolyubov_ruzsa_fp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Wave8ApexChallenge.spec_meshulam_1995_r3_fpn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wave8ApexChallenge.spec_plunnecke_ruzsa_fp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wave8ApexChallenge.spec_sanders_quasipolynomial_freiman_ruzsa_fp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Wave8ApexChallenge.spec_op13_quasipolynomial_u3_linearization_fp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Wave8ApexChallenge.spec_op13_odd_prime_quadratic_phase_integration' depends on axioms: [propext, Quot.sound]
+'Wave8ApexChallenge.spec_convex_hierarchy_strict_separation_all_k_all_prime' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Wave8ApexChallenge.spec_gowers_u2_le_u3_and_gvn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wave8ApexChallenge.spec_lasserre_deg3_4ap_forces_u2_zp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wave8ApexChallenge.spec_lasserre_deg4_5ap_forces_u3_zp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wave8ApexChallenge.spec_shannon_d8_beats_hales_all_1mod4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wave8ApexChallenge.spec_shannon_d8_c105_and_7_records' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wave8ApexChallenge.spec_corners3d_five_corner_parity_obstruction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Wave8ApexChallenge.spec_exact_corners3d_z2_and_z3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wave8ApexChallenge.spec_order4_2d_tie_vs_3d_split' depends on axioms: [propext, Classical.choice, Quot.sound]

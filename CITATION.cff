@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use this Lean 4 formalization or manuscript, please cite it as below."
+title: "Zero-Mathlib Machine-Checked Pillars in Additive Combinatorics: All-Power Furstenberg-Sarkozy, All-Prime Sanders-Freiman-Ruzsa, Convex-Hierarchy-Gowers Bridges, All-1 (mod 4) Shannon Capacity, and Universal 3D Corners"
+type: software
+authors:
+  - family-names: "Donahue"
+    given-names: "Alexander Stephen"
+    orcid: "https://orcid.org/0009-0006-8168-9648"
+    email: "0_0@0thernes.art"
+    affiliation: "Independent Researcher, Spokane, Washington, USA"
+version: "1.0.0"
+date-released: "2026-12-26"
+license: "Apache-2.0"
+repository-code: "https://github.com/0thernes/erdos-142-allpower-sarkozy-allprime-sanders-lasserre-u3-and-3dcorners"
+url: "https://0thernes.art"
+keywords:
+  - "Erdos Problem 142"
+  - "Furstenberg-Sarkozy theorem"
+  - "Sanders Bogolyubov-Ruzsa"
+  - "Freiman-Ruzsa theorem"
+  - "Gowers uniformity norms"
+  - "Lasserre sum-of-squares hierarchy"
+  - "Sherali-Adams hierarchy"
+  - "Shannon capacity"
+  - "non-Abelian 3D corners"
+  - "Lean 4"

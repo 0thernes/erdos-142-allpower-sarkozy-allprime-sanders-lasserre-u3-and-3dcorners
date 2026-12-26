@@ -1,0 +1,41 @@
+name: Wave-8 Apex Lean 4 & Oracle Verification CI
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install elan and pinned Lean 4.36.0 toolchain
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" show
+
+      - name: Build full zero-Mathlib Lean 4.36.0 suite
+        run: lake build
+
+      - name: Independent kernel replay via leanchecker --fresh Solution
+        run: lake env leanchecker --fresh Solution
+
+      - name: Audit forbidden constructs, axiom footprints, and live Lean tamper test
+        run: python3 scripts/audit_lean_suite.py
+
+      - name: Verify README verbatim axiom block matches VerifyAxioms.lean
+        run: python3 scripts/check_readme_axioms.py
+
+      - name: Run zero-float zero-ast.Div exact Python oracle with tamper test
+        run: python3 scripts/verify_wave8_apex.py --tamper-test
+
+      - name: Verify SHA-256 checksums manifest
+        run: sha256sum -c CHECKSUMS.sha256

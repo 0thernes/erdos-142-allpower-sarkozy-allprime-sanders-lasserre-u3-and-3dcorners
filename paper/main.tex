@@ -1,0 +1,548 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[hmargin=0.95in,vmargin=0.73in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,microtype,placeins,xcolor,etoolbox}
+\usepackage[obeyspaces,spaces]{url}
+\def\UrlBreaks{\do\_\do\.\do\-\do\/}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+
+\emergencystretch=3em
+\AtBeginEnvironment{thebibliography}{\raggedright}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\code}[1]{\texttt{\nolinkurl{#1}}}
+
+\title[All-Power S{\'a}rk{\"o}zy, Sanders--FR, Lasserre--\texorpdfstring{$U^3$}{U3}, Shannon, and 3D Corners]{%
+Zero-Mathlib Machine-Checked Pillars in Additive Combinatorics: All-Power Furstenberg--S{\'a}rk{\"o}zy, All-Prime Sanders--Freiman--Ruzsa, Convex-Hierarchy--Gowers Bridges, All-\texorpdfstring{$1\pmod{4}$}{1 (mod 4)} Shannon Capacity, and Universal 3D Corners}
+
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, Washington, USA}
+\email{0\_0@0thernes.art}
+\urladdr{https://orcid.org/0009-0006-8168-9648}
+
+\subjclass[2020]{Primary 11B30, 11B25, 05D10; Secondary 90C22, 05C76, 68V20}
+\keywords{Furstenberg--S{\'a}rk{\"o}zy theorem, Weyl differencing, Bogolyubov--Ruzsa lemma, Freiman--Ruzsa theorem, Gowers uniformity norms, Lasserre sum-of-squares hierarchy, Sherali--Adams hierarchy, Shannon capacity of odd cycles, non-Abelian three-dimensional corners, Lean 4 formal verification}
+
+\begin{document}
+
+\begin{abstract}
+We present a self-contained, zero-Mathlib Lean~4.36.0 formalization suite
+(\code{Wave8Apex}, 30{,}761 lines, 912 declarations across 19 files, 0~\code{sorry},
+0~\code{admit}, 0~\code{native\_decide}, 0~custom axioms, independently replayed by
+\code{lake env leanchecker --fresh Solution} and cross-checked by an AST-audited
+zero-float, zero-division exact Python oracle) establishing five interconnected pillars
+relevant to Erd\H{o}s Problem~\#142 and higher-order additive combinatorics.
+First (Pillar~1, classical mechanization), using exact Gaussian-rational $\Q[i]$ circle-method
+machinery and iterated Weyl differencing without real or complex analysis, we mechanize the
+unconditional quantitative Furstenberg--S{\'a}rk{\"o}zy theorem for all integer powers $k \ge 2$:
+every $k$-th-power-difference-free $A \subseteq [0, N)$ ($N \ge 2$) satisfies
+$|A|^{2^{k+2}} \lfloor\log_2 N\rfloor \le C_k N^{2^{k+2}}$, with explicit cubic and quartic
+corollaries.
+Second and third (Pillars~2 and~3, classical mechanizations), using unified all-prime $\Q[i]$
+Fourier analysis over $\F_p^n$ ($p \ge 2$ prime), we mechanize Sanders's quasipolynomial
+Bogolyubov--Ruzsa lemma, Meshulam's $r_3(\F_p^n) \le 2p^n/n$ bound ($p \ge 3$), the Ruzsa
+triangle inequality, Petridis's lemma, the Pl{\"u}nnecke--Ruzsa inequality, Ruzsa's covering
+lemma, Sanders's quasipolynomial Freiman--Ruzsa theorem for all primes $p \ge 2$,
+quasipolynomial $U^3$ bracket linearization, and odd-prime symmetric quadratic phase
+integration (including an explicit $\F_5^n$ specialization).
+Fourth (Pillar~4, new structural theorems closing convex-hierarchy Blindspot~B23), we prove
+for every $k \ge 3$ and every prime $p > k$ that level-$k$ Sherali--Adams remains blind at
+$\mathrm{SA}_k(k,p) = \mathrm{LP}_1(k,p) = (k-1)/k$, whereas degree-2 Lasserre strictly
+separates from it at exact value $\mathrm{SOS}_2(k,p) = (p(k-2)+1)/(p(k-1))$ for arbitrary
+non-symmetric PSD moment matrices (exact gap $(p-k)/(pk(k-1)) > 0$). We further bridge
+higher-degree Lasserre SOS certificates directly to exact integer Gowers norms over $\Z/p\Z$
+for every prime $p \ge 5$: degree-3 4-AP SOS forces $U^2$ correlation whenever $2|A| > p$,
+and degree-4 5-AP SOS forces $U^3$ correlation whenever $2|A| \ge p+2$.
+Fifth (Pillar~5, new structural and extremal theorems), we close all four residue classes
+modulo~$16$ to construct explicit \code{Nodup} independent sets in $C_n^{\boxtimes 8}$ strictly
+beating Hales's $D=2$ fourth-power baseline for every $n \equiv 1 \pmod{4}$ with $n \ge 17$
+(yielding improved $C_{105}$ with $M=465{,}465$ and seven consecutive records
+$C_{109}$--$C_{133}$), and establish universal non-Abelian three-dimensional right-right corner
+bounds including a five-corner mod-2 parity theorem proving $4|A| < 3|G|^3$ strictly for every
+finite group $G$ containing an element of order at least~$3$, pure-kernel exact values
+$c_3(\Z/2\Z)=6$ and $c_3(\Z/3\Z)=18$, an order-4 2D-tie versus 3D-split theorem
+($c_2(\Z/4\Z)=8=c_2(\F_2^2)$ versus $42 \le c_3(\Z/4\Z) \le 47 < 48 = c_3(\F_2^2)$),
+and universal subgroup-coset density caps $2/3$ (giving $c_3(S_3) \le 144$) and $47/64$.
+\emph{Status notice:} This work is not peer reviewed; Erd\H{o}s Problem~\#142 (\$10{,}000)
+remains open worldwide.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Honest Epistemic Scope}
+
+Erd\H{o}s Problem~\#142 asks for sharp asymptotic upper bounds on $r_k(N)$, the maximum size of
+a subset of $\{1,\dots,N\}$ containing no nontrivial $k$-term arithmetic progression ($k$-AP),
+with special emphasis on whether $r_k(N) = o(N/\log N)$ holds for $k \ge 3$ (resolved for
+$k=3$ by Kelley--Meka~\cite{KelleyMeka2023}, while $k \ge 4$ and the \$10{,}000 Erd\H{o}s
+prize remain open worldwide). In the surrounding research frontier, progress toward quantitative
+Szemer{\'e}di bounds relies on five distinct mathematical engines: polynomial/power circle-method
+bounds~\cite{Sarkozy1978III,BalogPelikanPintzSzemeredi1994,BloomMaynard2022,Peluse2020},
+quasipolynomial Bogolyubov--Ruzsa and Freiman--Ruzsa structure theory over finite
+fields~\cite{Sanders2012,Petridis2012,Ruzsa1999,GowersGreenMannersTao2025},
+Gowers $U^3$ inverse linearization~\cite{Gowers2001,GreenTao2008U3},
+semidefinite/sum-of-squares versus linear-programming hierarchy barriers~\cite{SheraliAdams1990,Lasserre2001},
+and multidimensional or product-graph extremal constructions including Shannon capacities of
+odd cycles~\cite{Shannon1956,Hales1973,Bohman2003,Bohman2005} and higher-dimensional
+corners~\cite{AjtaiSzemeredi1974,Shkredov2006,Austin2016}.
+
+This paper reports Archive Release \code{0TH-2026-108} (Results \code{R374}--\code{R378}),
+which unifies all five engines inside a single zero-Mathlib Lean~4.36.0 codebase
+(\code{Wave8Apex}) built exclusively on Lean's core kernel with exact integer and rational
+arithmetic. To maintain strict scientific transparency, Table~\ref{tab:epistemic} separates
+classical theorems newly mechanized without Mathlib from new structural and extremal theorems
+discovered and proved in this campaign.
+
+\begin{table}[htbp]
+\centering
+\caption{Epistemic classification of the five Wave-8 Apex pillars (\code{0TH-2026-108}).}
+\label{tab:epistemic}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}l >{\raggedright\arraybackslash}p{4.7cm} >{\raggedright\arraybackslash}p{3.9cm} >{\raggedright\arraybackslash}p{4.6cm}@{}}
+\toprule
+ID & Pillar & Classification & Primary Lean Module \\
+\midrule
+\code{R374} & All-Power $k\ge 2$ Furstenberg--S{\'a}rk{\"o}zy over $\Z$ & Known result formalized (0-Mathlib) & \code{AllPowerSarkozyCrown.lean} \\
+\code{R375} & All-Prime Sanders BR \& Meshulam $r_3(\F_p^n)$ & Known result formalized (0-Mathlib) & \code{AllPrimeSandersBogolyubov.lean} \\
+\code{R376} & All-Prime Freiman--Ruzsa \& $U^3$ Linearization & Known result formalized (0-Mathlib) & \code{AllPrimeFreimanRuzsaAndU3.lean} \\
+\code{R377} & Convex Separation $\mathrm{SOS}_2<\mathrm{SA}_k$ \& Lasserre--$U^2/U^3$ & New structural theorems (closes B23) & \code{LasserreMomentU3Bridge.lean} \\
+\code{R378} & All-$1\pmod{4}$ $D{=}8$ Shannon \& 3D Corners & New structural \& extremal theorems & \code{All1Mod4ShannonAnd3DCorners.lean} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{remark}[Open Parent Problem and Attribution]
+Erd\H{o}s Problem~\#142 remains open worldwide; $0/1{,}900$ grand Mega-Atlas open problems are
+claimed retired by this manuscript. This work has not undergone external peer review.
+\end{remark}
+
+\FloatBarrier
+
+\section{Shared Zero-Mathlib Exact Gaussian-Rational Fourier Infrastructure}
+
+Every analytic step in Pillars~1--3 avoids floating-point numbers and Mathlib's Dedekind real
+or complex numbers. Instead, \code{ExactRat.lean}, \code{RationalFourier.lean}, and
+\code{RationalDFT.lean} build an exact ordered rational field \code{QRat} with canonical
+positive denominators and a Gaussian-rational ring \code{GaussRat} ($\Q[i]$) with exact
+squared norm $|z|^2 = \mathrm{Re}(z)^2 + \mathrm{Im}(z)^2$. For every modulus $Q \ge 3$ and
+rational precision parameter $E \ge 1$, constructive bisection on the stereographic unit circle
+$t \mapsto ((1-t^2)/(1+t^2),\, 2t/(1+t^2))$ produces an exact rational approximate primitive
+$Q$-th root of unity \code{exists\_ratRootOfUnity} satisfying $|z|^2 = 1$ identically and
+$|z^Q - 1|^2 \le 1/E^2$. This yields exact approximate Parseval/Plancherel identities,
+convolution identities, and geometric-sum bounds for both cyclic DFTs over $\Z/Q\Z$ and
+finite-field Walsh--Fourier transforms over $\F_p^n$ for all primes $p \ge 2$ (using exact
+$\omega = -1$ at $p=2$).
+
+\FloatBarrier
+
+\section{Pillar 1: Unconditional All-Power Furstenberg--S{\'a}rk{\"o}zy over the Integers}
+
+Furstenberg~\cite{Furstenberg1977} and S{\'a}rk{\"o}zy~\cite{Sarkozy1978III} proved that any
+subset $A \subseteq \N$ of positive upper density contains two distinct elements differing by
+a $k$-th power $d^k$ ($d \ge 1$), with subsequent quantitative improvements by
+Pintz--Steiger--Szemer{\'e}di~\cite{PintzSteigerSzemeredi1988},
+Balog--Pelik{\'a}n--Pintz--Szemer{\'e}di~\cite{BalogPelikanPintzSzemeredi1994}, and
+Bloom--Maynard~\cite{BloomMaynard2022}. Across \code{WeylDifferencing.lean},
+\code{AllPowerSarkozyZ.lean}, \code{AllPowerWeylArcs.lean}, and \code{AllPowerSarkozyCrown.lean},
+we construct a completely elementary, zero-Mathlib quantitative proof valid for every integer
+degree $k \ge 2$.
+
+\begin{definition}[Power-Difference-Free Subset]
+For $k \ge 2$ and $N \ge 1$, a Boolean indicator $A : \N \to \mathrm{Bool}$ is
+\emph{$k$-th-power-difference-free on $[0, N)$} (\code{IsPowerDiffFree k A N}) if for all
+$x, y < N$ and $d \ge 1$ with $A(x)=A(y)=\mathrm{true}$, we have $y - x \ne d^k$ (equivalently
+$x + d^k \ne y$). Let $|A|_N = \code{countSet A N}$ denote $|\{x < N : A(x) = \mathrm{true}\}|$.
+\end{definition}
+
+The proof proceeds in three machine-checked stages:
+\begin{enumerate}
+\item \textbf{Iterated Weyl Differencing (\code{WeylDifferencing.lean}, \code{AllPowerSarkozyZ.lean}):}
+Formal polynomial forward-difference operators $\Delta_{h_1}\cdots\Delta_{h_{k-1}}(x^k) = k!\,h_1\cdots h_{k-1}\,x + c$
+reduce the degree-$k$ exponential sum $W_k(a/q; M) = \sum_{m=1}^{M} \chi(a m^k / q)$ via $k-1$
+applications of Cauchy--Schwarz to linear geometric sums controlled by rational circular
+distances and an explicit divisor-bound estimate $\tau(n) \le C_{\varepsilon} n^{\varepsilon}$.
+\item \textbf{Three-Regime Minor-Arc Weyl Bound (\code{AllPowerWeylArcs.lean}):}
+Splitting Dirichlet approximations $|\alpha - a/q| \le 1/(q Q)$ into large-$q$, off-major, and
+medium-$q$ regimes establishes the unconditional minor-arc saving
+\code{weyl\_all\_k\_minor\_arc\_bound} for every degree $k \ge 2$.
+\item \textbf{Major-Arc Energy \& Density Increment (\code{AllPowerSarkozyCrown.lean}):}
+Combining rational Plancherel on the balanced function $f_A = 1_A - |A|_N/N$ with minor-arc
+cancellation forces large major-arc $L^2$ energy, yielding a progression $q$-step density
+increment (\code{sarkozy\_all\_k\_density\_increment\_step}) that cannot iterate more than
+$O_k(\alpha^{-2^{k+2}})$ times.
+\end{enumerate}
+
+\begin{theorem}[All-Power Quantitative Furstenberg--S{\'a}rk{\"o}zy over $\Z$, \code{R374}]
+\label{thm:sarkozy-all-k}
+Let $k \ge 2$, $N \ge 2$, and let $E_k = 2^{k+2}$ (\code{E\_FS\_pow k}). There exists an explicit
+computable constant $C_k > 0$ (\code{C\_FS\_pow k}) such that every $k$-th-power-difference-free
+subset $A \subseteq [0, N)$ satisfies
+\[
+  |A|_N^{E_k} \cdot \lfloor\log_2 N\rfloor \;\le\; C_k \cdot N^{E_k}.
+\]
+Consequently, for every $\varepsilon_{\mathrm{den}} \ge 1$ there exists $N_0 \ge 2$ such that
+every $k$-th-power-difference-free $A \subseteq [0, N)$ ($N \ge N_0$) satisfies
+$|A|_N \cdot \varepsilon_{\mathrm{den}} \le N$ (\code{furstenberg\_sarkozy\_all\_k\_density\_zero}).
+In particular, $E_3 = 32$ (\code{furstenberg\_sarkozy\_cubic\_Z}) and $E_4 = 64$
+(\code{furstenberg\_sarkozy\_quartic\_Z}).
+\end{theorem}
+
+\FloatBarrier
+
+\section{Pillars 2 and 3: All-Prime Sanders Bogolyubov--Ruzsa, Freiman--Ruzsa, and \texorpdfstring{$U^3$}{U3} Linearization}
+
+In finite-field additive combinatorics, moving from characteristic~$2$ to arbitrary prime
+characteristic $p \ge 2$ requires unified $\F_p^n$ linear algebra (Gram--Schmidt dual bases,
+fiber counting $|V| \cdot |V^\perp| = p^n$, and affine hyperplane isomorphisms) paired with
+exact $\Q[i]$ $p$-th roots of unity (\code{FpVectorSpace.lean}). Building on this engine, we
+mechanize the full quasipolynomial structure chain of Chang~\cite{Chang2002},
+Croot--Sisask~\cite{CrootSisask2010}, Sanders~\cite{Sanders2012}, Meshulam~\cite{Meshulam1995},
+Petridis~\cite{Petridis2012}, and Ruzsa~\cite{Ruzsa1999} for \emph{every} prime $p \ge 2$
+simultaneously.
+
+\begin{theorem}[All-Prime Sanders Bogolyubov--Ruzsa and Meshulam's Bound, \code{R375}]
+\label{thm:sanders-meshulam}
+Let $p \ge 2$ be prime (\code{IsPrimeNat p}) and $n \ge 0$.
+\begin{enumerate}
+\item (\code{sanders\_quasipolynomial\_bogolyubov\_ruzsa\_fp}) For every nonempty $A \subseteq \F_p^n$
+with log-inverse-density $R = \code{logInvDensityFp p n |A|}$, there exists a dual list
+$\Lambda \subseteq \F_p^n$ with $|\Lambda| \le \code{sandersCodimBoundFp R} = O(R^4)$ such that
+the orthogonal complement subspace $V = \Lambda^\perp \le \F_p^n$ satisfies
+$p^n \le p^{|\Lambda|}|V|$ and $V \subseteq 2A - 2A$.
+\item (\code{meshulam\_1995\_r3\_fpn}) For every odd prime $p \ge 3$, $n \ge 1$, and
+3-AP-free $A \subseteq \F_p^n$, we have $|A| \cdot n \le 2 p^n$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[All-Prime Pl{\"u}nnecke--Ruzsa, Sanders Freiman--Ruzsa, and $U^3$ Linearization, \code{R376}]
+\label{thm:fr-u3}
+Let $p \ge 2$ be prime, $n \ge 0$, and $K \ge 1$.
+\begin{enumerate}
+\item Over $\F_p^n$, for any $A$ with $|A+A| \le K|A|$ and all $k, \ell \ge 0$, we have
+$|kA - \ell A| \le K^{k+\ell}|A|$ (via \code{ruzsa\_triangle\_inequality\_fp},
+\code{petridis\_lemma\_fp}, \code{plunnecke\_ruzsa\_fp}, and
+\code{ruzsa\_covering\_lemma\_fp}).
+\item (\code{sanders\_quasipolynomial\_freiman\_ruzsa\_fp}) If $|A+A| \le K|A|$ ($|A|>0$),
+combining 6-fold linear modeling (\code{fp\_linear\_modeling\_6fold}) with
+Theorem~\ref{thm:sanders-meshulam} produces a subspace $W \le \F_p^n$ with $W \subseteq 2A-2A$,
+$|W| \le K^4|A|$, and a \code{Nodup} coset set $X \subseteq A$ of size
+$|X| \le \code{sandersFRCosetBound p K} = p^{O(\log^4(2K))}$ covering $A \subseteq X + W$.
+\item (\code{op13\_quasipolynomial\_u3\_linearization\_fp}) For any nonempty $H \subseteq \F_p^n$
+and map $\varphi : \F_p^n \to \F_p^n$ whose graph $\Gamma = \{(h,\varphi(h)) : h \in H\} \subseteq \F_p^{2n}$
+satisfies $|\Gamma + \Gamma| \le K|\Gamma|$, extracting a subspace linear section
+(\code{subspace\_linear\_section\_fp}) yields a linear map $M : \F_p^n \to \F_p^n$, shift
+$c_0 \in \F_p^n$, and subset $H' \subseteq H$ such that $\varphi(h) = M(h) + c_0$ on $H'$ and
+$|H| \le |H'| \cdot K^4 \cdot (\code{sandersFRCosetBound p K})^2$.
+\item (\code{op13\_odd\_prime\_quadratic\_phase\_integration})
+For every odd prime $p \ge 3$ (with $\mathrm{inv}_2 = (p+1)/2$), if $M$ is symmetric on a subspace
+$V \le \F_p^n$ ($\langle Mu, v\rangle = \langle u, Mv\rangle$), then the quadratic phase
+$Q(x) = (\mathrm{inv}_2\langle Mx, x\rangle + \langle c_0, x\rangle) \bmod p$ satisfies the exact
+discrete derivative identity $Q(x+h) \equiv Q(x) + \langle Mh, x\rangle + Q(h) \pmod{p}$ for all
+$x, h \in V$; this combines with item~(3) into the explicit $\F_5^n$ specialization
+\code{op13\_f5\_u3\_linearization\_and\_quadratic\_phase}.
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}
+While Gowers--Green--Manners--Tao~\cite{GowersGreenMannersTao2025} recently resolved Marton's
+Polynomial Freiman--Ruzsa conjecture with polynomial $K^{O(1)}$ bounds, Theorem~\ref{thm:fr-u3}
+provides the first zero-Mathlib all-prime Lean~4 mechanization of the full Sanders
+quasipolynomial Freiman--Ruzsa and $U^3$ bracket-linearization pipeline advancing
+Operation~\code{OP-13} toward polynomial/quasipolynomial $U^3$ inverse theorems over $\F_5^n$.
+\end{remark}
+
+\FloatBarrier
+
+\section{Pillar 4 (New Theorems, Closing Blindspot B23): Convex-Hierarchy Separation and Lasserre-to-Gowers Bridges}
+
+A central blindspot in applying convex optimization hierarchies~\cite{SheraliAdams1990,Lasserre2001}
+to $k$-AP-free density problems (Blindspot~\code{B23}) is quantifying exactly when LP
+relaxations remain blind, when PSD moment relaxations break through, and how higher-degree
+Lasserre SOS certificates connect to Gowers uniformity norms~\cite{Gowers2001}. In
+\code{LasserreMomentU3Bridge.lean}, we resolve this cleanly for all $k \ge 3$ and all primes
+$p > k$ (and for degrees $3, 4$ across all primes $p \ge 5$).
+
+\subsection{Exact All-\texorpdfstring{$k$}{k}, All-Prime Separation \texorpdfstring{$\mathrm{SOS}_2(k,p) < \mathrm{SA}_k(k,p) = \mathrm{LP}_1(k,p)$}{SOS2(k,p) < SAk(k,p) = LP1(k,p)}}
+
+For a prime $p$ and progression length $k \ge 3$, consider the $k$-AP packing polytope over
+$\Z/p\Z$ with constraints $\sum_{j=0}^{k-1} x_{(a+jd)\bmod p} \le k - 1$ for all $a \in \Z/p\Z$
+and $1 \le d < p$. In level-$k$ Sherali--Adams (\code{ValidSAkLocal p k x y}), every subset $S$
+of size at most $k$ carries a consistent local probability distribution on $\{0,1\}^{|S|}$
+assigning probability~$0$ to $1^k$ on every $k$-AP. In degree-2 Lasserre
+(\code{ValidSOS2 p k x Y}), a moment matrix
+$M_1 = \bigl[\begin{smallmatrix} 1 & x^\top \\ x & Y \end{smallmatrix}\bigr] \succeq 0$
+(not assumed symmetric or circulant!) satisfies $0 \le x_i \le 1$, $Y_{ii} = x_i$, and the
+pairwise linearized $k$-AP inequalities
+$\sum_{0 \le r < s < k} Y_{(a+rd),(a+sd)} \le (k-2)\sum_{r=0}^{k-1} x_{a+rd} - \binom{k-1}{2}$
+(equivalently, $\sum_{i \ne j \in P} (1 - x_i - x_j + Y_{ij}) \ge \cdots$ obtained from
+$(k - 1 - \sum_{i \in P} x_i)(\sum_{i \in P} x_i - (k-2)) \ge 0$ in the boolean quotient).
+
+\begin{theorem}[Universal All-$k$, All-Prime Convex Hierarchy Separation, \code{R377a}]
+\label{thm:convex-sep}
+For every integer $k \ge 3$ and every prime $p > k$:
+\begin{enumerate}
+\item (\code{lp1\_kap\_exact\_all\_k\_all\_prime}, \code{sa\_k\_blindness\_all\_k\_all\_prime})
+The basic LP and full level-$k$ Sherali--Adams relaxations share the exact optimal density
+\[
+  \mathrm{SA}_k(k, p) \;=\; \mathrm{LP}_1(k, p) \;=\; \frac{k - 1}{k},
+\]
+witnessed by the explicit consistent local distributions assigning moment
+$y^*(S) = (k - |S|)/k$ to every set $S$ with $|S| \le k$ (whose inclusion-exclusion M{\"o}bius
+weights on $\{0,1\}^{|S|}$ are nonnegative and assign mass $0$ to $1^k$).
+\item (\code{sos2\_kap\_upper\_all\_k\_all\_prime})
+Every (arbitrary, non-symmetric) degree-2 Lasserre PSD feasible solution $(x, Y)$ satisfies
+\[
+  \frac{1}{p}\sum_{i=0}^{p-1} x_i \;\le\; \mathrm{SOS}_2(k, p)
+  \;:=\; \frac{p(k - 2) + 1}{p(k - 1)},
+\]
+and by \code{sos2\_kap\_exact\_witness\_all\_k\_all\_prime} this bound is attained exactly by the
+explicit PSD moment matrix $x_i = \alpha = \mathrm{SOS}_2(k,p)$, $Y_{ii} = \alpha$, and
+$Y_{ij} = \frac{k-2}{k-1}\alpha$ for $i \ne j$.
+\item Consequently, degree-2 Lasserre strictly beats full level-$k$ Sherali--Adams for every
+$p > k \ge 3$ (\code{convex\_hierarchy\_strict\_separation\_all\_k\_all\_prime}), with exact
+positive separation gap
+\[
+  \mathrm{SA}_k(k, p) - \mathrm{SOS}_2(k, p) \;=\; \frac{p - k}{p k (k - 1)} \;>\; 0.
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof Sketch]
+For the upper bound, summing the pairwise $k$-AP constraints over all $a \in \Z/p\Z$ and
+$1 \le d < p$ uses the fact that every ordered pair $(i, j)$ with $i \ne j$ appears in an equal
+number of $k$-APs because $p$ is prime, giving
+$\sum_{i \ne j} Y_{ij} \le (k-2)(p-1)\sum_i x_i$. Adding $\sum_i Y_{ii} = \sum_i x_i$ yields
+$\mathbf{1}^\top Y \mathbf{1} \le ((k-2)p - (k-3))\sum_i x_i$. Applying the PSD quadratic form
+$v^\top M_1 v \ge 0$ to $v = (-(\sum_i x_i),\, \mathbf{1})^\top$ forces
+$(\sum_i x_i)^2 \le \mathbf{1}^\top Y \mathbf{1}$, from which
+$(k-1)\sum_i x_i \le p(k-2)+1$ follows immediately (without assuming symmetry of $x$ or $Y$).
+For tightness, the Schur complement of $M_1$ has eigenvalue $\alpha - \beta = \alpha/(k-1) > 0$
+on $\mathbf{1}^\perp$ and exact zero on $\mathrm{span}\{\mathbf{1}\}$, proving $M_1 \succeq 0$.
+\end{proof}
+
+\subsection{Degree-3 and Degree-4 Lasserre SOS Bridges to Exact Integer Gowers Norms}
+
+For $f : \Z/p\Z \to \Z$, define the exact integer Gowers $U^2$ and $U^3$ norm powers
+\[
+  U^2_4(f) = \sum_{x, h_1, h_2 \in \Z/p\Z} f(x) f(x+h_1) f(x+h_2) f(x+h_1+h_2),
+\]
+\[
+  U^3_8(f) = \sum_{x, h_1, h_2, h_3 \in \Z/p\Z} \prod_{\omega \in \{0,1\}^3} f(x + \omega \cdot h).
+\]
+In \code{LasserreMomentU3Bridge.lean}, we prove exact monotonicity
+$U^2_4(f)^2 \le p^2 U^3_8(f)$ (\code{gowers\_u2\_le\_u3\_zp}) and exact integer 3-point and
+4-point Generalized von Neumann inequalities (\code{gvn\_3pt\_u2\_zp}, \code{gvn\_4pt\_u3\_zp}).
+To break past the $\mathrm{SOS}_2$ barriers $2/3$ (for 4-APs) and $3/4$ (for 5-APs) all the way
+down to density $1/2$, we introduce two explicit nonnegative boolean-cube SOS polynomials:
+\begin{align*}
+  Q_4(c) &= \frac{(3 - c)(c - 1)(c - 2)}{6} = 1 - e_1 + e_2 - e_3 \;\ge\; 0 \quad (c \in \{0,1,2,3\}), \\
+  P_5(c) &= \frac{c(4 - c)(c - 2)(c - 3)}{6} = e_1 - 2e_2 + 3e_3 - 4e_4 \;\ge\; 0 \quad (c \in \{0,1,2,3,4\}),
+\end{align*}
+where $e_r$ denotes the $r$-th elementary symmetric polynomial in the $k$ binary indicators along
+a $k$-AP. Because $c \le k-1$ on every $k$-AP-free set $A \subseteq \Z/p\Z$, averaging $Q_4$
+(degree~$3$) and $P_5$ (degree~$4$) over all progressions relates the surplus density above
+$1/2$ directly to 3-point and 4-point progression counts, which Generalized von Neumann converts
+into unconditional quantitative Gowers lower bounds.
+
+\begin{theorem}[Degree-3 and Degree-4 Lasserre SOS $\to$ Gowers $U^2$/$U^3$ Bridges, \code{R377b}]
+\label{thm:lasserre-gowers}
+Let $p \ge 5$ be any prime, let $A \subseteq \Z/p\Z$ have size $a = |A|$, and let
+$f_A(x) = p\cdot 1_A(x) - a$ (\code{balZp p A}).
+\begin{enumerate}
+\item (\code{lasserre\_deg3\_4ap\_forces\_u2\_zp}) If $A$ is 4-AP-free and $2a > p$, then
+$R_4 := (2a - p)((p-a)^2 + a^2 - p) > 0$ satisfies
+\[
+  R_4^4 \;\le\; 256\, a^5 \cdot U^2_4(f_A) \qquad\text{and}\qquad U^2_4(f_A) > 0.
+\]
+\item (\code{lasserre\_deg4\_5ap\_forces\_u3\_zp}) If $A$ is 5-AP-free and $2a \ge p + 2$, then
+$R_5 := 5a\bigl((2a - p)((p-a)^2 + a^2) - p^2\bigr) \ge 20a > 0$ satisfies
+\[
+  R_5^8 \;\le\; 70^8\, p^{20} \cdot U^3_8(f_A) \qquad\text{and}\qquad U^3_8(f_A) > 0.
+\]
+\end{enumerate}
+\end{theorem}
+
+Theorem~\ref{thm:lasserre-gowers} holds for \emph{every} prime $p \ge 5$ with zero asymptotic
+threshold and is constructively non-vacuous at $p = 5$ ($A_4=\{0,1,2\}$, $A_5=\{0,1,2,3\}$;
+also checked computationally at $p=7, 11$ for 4-APs).
+
+\FloatBarrier
+
+\section{Pillar 5 (New Theorems): All-\texorpdfstring{$1\pmod{4}$}{1 (mod 4)} \texorpdfstring{$D=8$}{D=8} Shannon Capacity and Universal 3D Corners}
+
+\subsection{Complete All-Residue \texorpdfstring{$n \equiv 1 \pmod{4}$}{n = 1 (mod 4)} Infinite \texorpdfstring{$D = 8$}{D = 8} Shannon Capacity Family}
+
+For odd cycles $C_n$, Hales~\cite{Hales1973} established $\alpha(C_n^{\boxtimes 2}) \ge \lfloor n\lfloor(n-1)/2\rfloor/2\rfloor =: \code{halesD2}(n)$,
+while Bohman~\cite{Bohman2003,Bohman2005} introduced lattice-code constructions in higher strong
+powers. For $D = 8$, given $(n, M, c_1, c_2, c_3)$, define the explicit list
+\code{bohmanD8Code n M c1 c2 c3} of $M n^4$ vertices in $[0,n)^8$ indexed by $a \in [0, M)$
+and $(b_0, b_1, b_2, b_3) \in [0, n)^4$, whose $j$-th coordinate pair ($j \in \{0,1,2,3\}$, $c_0 = 1$)
+is $(b_j,\, (2b_j + \lfloor n((c_j a)\bmod M)/M \rfloor)\bmod n)$. We prove in
+\code{bohmanD8Code\_valid} that whenever every $d \ge 1$ with $nd < 4M$ admits some
+$c \in \{c_1, c_2, c_3\}$ with $4M \le n((cd)\bmod M) \le (n-4)M$, the resulting list is
+\code{Nodup}, lies in $[0, n)^8$, has exact cardinality $M n^4$, and is an independent set in
+$C_n^{\boxtimes 8}$.
+
+Using a unified 6-interval quotient certificate (\code{unified\_6int\_cover}) across the six
+exact multiplier-quotient pairs
+$(c_3, 0)$, $(c_2, 0)$, $(c_3, c_1-1)$, $(c_1, 0)$, $(c_2, c_1-1)$, $(c_3, c_1^2-1)$
+and closed-form parameters in all four residue classes $n = 16t+1, 16t+5, 16t+9, 16t+13$
+($t \ge 1$, Table~\ref{tab:shannon-classes}), we close the entire $1\pmod{4}$ infinite family.
+
+\begin{table}[htbp]
+\centering
+\caption{Closed-form parameters for all four mod-16 residue classes of $n \equiv 1 \pmod{4}$ ($t \ge 1$).}
+\label{tab:shannon-classes}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}lllll@{}}
+\toprule
+Residue Class & $c_1$ & $c_2$ & $c_3$ & $M$ \\
+\midrule
+$16t + 1$ & $4t$ & $tn$ & $4t^2 n$ & $c_2^2$ \\
+$16t + 5$ & $4t+1$ & $16t^2+9t+1$ & $c_1 c_2$ & $\lfloor n c_3 / 4 \rfloor$ \\
+$16t + 9$ & $4t+2$ & $16t^2+17t+4$ & $c_1 c_2 + (t+1)$ & $\lfloor n c_1 c_2 / 4 \rfloor$ \\
+$16t + 13$ & $4t+3$ & $16t^2+25t+9$ & $c_1 c_2 + (2t+2)$ & $\lfloor n c_1 c_2 / 4 \rfloor$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{theorem}[All-$1\pmod{4}$ Infinite $D = 8$ Shannon Capacity Family and Records, \code{R378a}]
+\label{thm:shannon-1mod4}
+For every integer $n \ge 17$ with $n \equiv 1 \pmod{4}$ (\code{shannon\_d8\_beats\_hales\_all\_1mod4}),
+there exists an explicit \code{Nodup} independent set $S \subseteq V(C_n^{\boxtimes 8})$
+strictly beating Hales's fourth-power baseline: $|S| = M n^4 > \code{halesD2}(n)^4$.
+In particular (\code{shannon\_d8\_c105\_and\_7\_records}), at $n = 105$ ($t = 6$, class $16t+9$)
+we obtain $M = 465{,}465$, $(c_1, c_2, c_3) = (26, 682, 17{,}739)$, and exact independent-set
+cardinality
+\begin{align*}
+  |S(C_{105}^{\boxtimes 8})| &\;=\; 56{,}577{,}561{,}665{,}625
+  \;>\; 55{,}545{,}718{,}410{,}000 \;=\; \code{halesD2}(105)^4, \\
+  |S(C_{105}^{\boxtimes 8})| - \code{halesD2}(105)^4 &\;=\; 1{,}031{,}843{,}255{,}625,
+\end{align*}
+together with certified independent sets beating Hales on all seven consecutive cycles
+$C_{109}$, $C_{113}$, $C_{117}$, $C_{121}$, $C_{125}$, $C_{129}$, and $C_{133}$.
+\end{theorem}
+
+\subsection{Universal Non-Abelian 3D Corners, Five-Corner Parity Obstruction, and Order-4 Split}
+
+For an arbitrary finite group $G$ (\code{FinGroup m}, Abelian or non-Abelian), a subset
+$A \subseteq G^3$ is \emph{3D right-right corner-free} (\code{IsCorner3DFree G A}) if there exist
+no $x, y, z, d \in G$ with $d \ne e$ such that $(x,y,z), (xd,y,z), (x,yd,z), (x,y,zd) \in A$.
+Let $c_2(G)$ and $c_3(G)$ denote the maximum sizes of 2D and 3D right-right corner-free subsets
+of $G^2$ and $G^3$, respectively.
+
+\begin{theorem}[Universal 3D Corner Bounds and Five-Corner Parity Obstruction, \code{R378b}]
+\label{thm:corners3d-universal}
+Let $G$ be any finite group of order $m \ge 2$ (Abelian or non-Abelian) and $A \subseteq G^3$
+be 3D right-right corner-free.
+\begin{enumerate}
+\item (\code{corners3d\_universal\_three\_quarters\_bound}) For every nontrivial $G$ (even odd-order),
+$4|A| \le 3 m^3$.
+\item (\code{corners3d\_five\_corner\_parity\_obstruction}) If $G$ contains \emph{any} element $g$
+of order at least~$3$ ($g \ne e$ and $g^2 \ne e$, i.e., $G$ is not an elementary Abelian $2$-group),
+then the strict inequality $4|A| < 3 m^3$ holds unconditionally.
+\item (\code{corners3d\_subgroup\_coset\_bound}) For every subgroup $H \le G$ with left-coset
+transversal $T$, $c_3(G) \le |T|^3 \cdot c_3(H)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof of the Five-Corner Parity Obstruction]
+Suppose for contradiction that $4|A| = 3m^3$. Summing the inequality
+$|C_d(x,y,z) \cap A| \le 3$ over all $(x,y,z) \in G^3$ for any $d \ne e$ yields
+$4|A| \le 3m^3$, so equality forces $|C_d(x,y,z) \cap A| = 3$ for \emph{every} $(x,y,z) \in G^3$
+and \emph{every} $d \ne e$. Because $g \ne e$ and $g^2 \ne e$, applying this exact-3 identity
+to the five corners $C_g(e,e,e)$, $C_g(g,e,e)$, $C_g(e,g,e)$, $C_g(e,e,g)$, and $C_{g^2}(e,e,e)$
+and summing all five equations produces $15$ on the right-hand side, while each of the ten
+distinct points $(e,e,e)$, $(g,e,e)$, $(e,g,e)$, $(e,e,g)$, $(g^2,e,e)$, $(e,g^2,e)$,
+$(e,e,g^2)$, $(g,g,e)$, $(g,e,g)$, $(e,g,g)$ appears \emph{exactly twice} on the left-hand side.
+Thus $15$ is even, a contradiction.
+\end{proof}
+
+\begin{theorem}[Pure-Kernel 3D Extremals, Order-4 2D-Tie vs.\ 3D-Split, and Subgroup Caps, \code{R378c}]
+\label{thm:corners3d-extremals}
+Without \code{native\_decide}:
+\begin{enumerate}
+\item (\code{exact\_corners3d\_z2}, \code{exact\_corners3d\_z3}) $c_3(\Z/2\Z) = 6$ and
+$c_3(\Z/3\Z) = 18$ (the upper bound for $\Z/3\Z$ is proved via an exhaustive pure-kernel
+512-mask 2D slice certificate avoiding $2^{27}$ search; the size-$18$ witness has bitmask
+\code{124411763}).
+\item (\code{order4\_2d\_tie\_vs\_3d\_split}) In dimension~$2$, both groups of order~$4$ tie at
+the involution ceiling $|G|^2/2 = 8$:
+\[
+  c_2(\Z/4\Z) \;=\; 8 \;=\; c_2(\F_2^2).
+\]
+In dimension~$3$, they strictly separate: $\F_2^2$ saturates the universal $3/4$ ceiling via
+the $\F_4$-hyperplane $x + \omega y + \omega^2 z \ne 0$ (bitmask \code{13751697200355470205}),
+whereas $\Z/4\Z$ is forced strictly below $48$ by Theorem~\ref{thm:corners3d-universal}(2)
+and admits an explicit size-$42$ witness (bitmask \code{6822238472248224725}):
+\[
+  42 \;\le\; c_3(\Z/4\Z) \;\le\; 47 \;<\; 48 \;=\; c_3(\F_2^2).
+\]
+\item (\code{corners3d\_two\_thirds\_of\_z3\_subgroup}, \code{corners3d\_47\_64\_of\_z4\_subgroup})
+Every finite group $G$ containing a $\Z/3\Z$ subgroup of index $q$ satisfies
+$c_3(G) \le 18 q^3 = \frac{2}{3}|G|^3$ (in particular, non-Abelian $S_3$ satisfies
+$c_3(S_3) \le 144 < 162 = \frac{3}{4}\cdot 6^3$, instantiated in
+\code{control\_p5\_s3\_nonabelian\_corners\_and\_shannon\_4classes}), and every finite group
+containing a $\Z/4\Z$ subgroup of index $q$ satisfies $c_3(G) \le 47 q^3 = \frac{47}{64}|G|^3$.
+\end{enumerate}
+\end{theorem}
+
+\FloatBarrier
+
+\section{Lean 4 Verification Architecture and Independent Reproducibility}
+
+The \code{Wave8Apex} suite compiles under pinned \code{leanprover/lean4:v4.36.0} with
+\code{autoImplicit = false}, \code{relaxedAutoImplicit = false}, and
+\code{warningAsError = true}, requiring zero Mathlib or external Lean dependencies.
+Table~\ref{tab:verification} summarizes the multi-layer verification gates verified before
+release.
+
+\begin{table}[htbp]
+\centering
+\caption{Verification ledger for the Wave-8 Apex formalization and independent oracle.}
+\label{tab:verification}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{5.5cm} >{\raggedright\arraybackslash}p{4.5cm} >{\raggedright\arraybackslash}p{4.5cm}@{}}
+\toprule
+Verification Gate & Scope & Result \\
+\midrule
+\code{lake build} & 19 files, 30{,}761 lines, 912 decls & 0 errors, 0 warnings \\
+\code{lake env leanchecker --fresh Solution} & All 18 Palomar specs & Independent replay PASS \\
+\code{VerifyAxioms.lean} & 62 headline, control \& spec decls & Strictly \code{[propext, Classical.choice, Quot.sound]} \\
+\code{audit\_lean\_suite.py --write} & Forbidden scan + live Lean tamper & 0 forbidden, tamper REJECTED \\
+\code{verify\_wave8\_apex.py --tamper-test} & Exact $\Z/\Q$ oracle (0 float, 0 \code{ast.Div}) & All 5 pillars PASS, tamper CAUGHT \\
+\code{NonVacuityAndControls.lean} & All 5 pillars + negative controls & All 7 bundles + $S_3$ PASS \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection*{AI-Assistance and CRediT Disclosure}
+Alexander Stephen Donahue conceived the research campaign, directed target selection across
+all five pillars, designed the verification standards, and takes full scholarly responsibility
+for all claims. AI coding and proof-engineering assistants (Google Antigravity / Gemini)
+assisted with Lean~4 proof authoring, algebraic polynomial verification, independent Python
+oracle drafting, and LaTeX typesetting; every mathematical theorem in the formal suite was
+independently checked by the Lean~4.36.0 kernel, \code{leanchecker --fresh}, and the
+AST-audited exact Python oracle.
+
+\FloatBarrier
+
+\bibliographystyle{amsplain}
+\bibliography{references}
+
+\end{document}

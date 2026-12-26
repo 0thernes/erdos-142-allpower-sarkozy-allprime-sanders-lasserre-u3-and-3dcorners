@@ -1,0 +1,40 @@
+schema_version: "1.0"
+id: "0TH-2026-108"
+title: "Zero-Mathlib Machine-Checked Pillars in Additive Combinatorics: All-Power Furstenberg-Sarkozy, All-Prime Sanders-Freiman-Ruzsa, Convex-Hierarchy-Gowers Bridges, All-1 (mod 4) Shannon Capacity, and Universal 3D Corners"
+author:
+  name: "Alexander Stephen Donahue"
+  orcid: "0009-0006-8168-9648"
+  affiliation: "Independent Researcher, Spokane, Washington, USA"
+  email: "0_0@0thernes.art"
+repository: "https://github.com/0thernes/erdos-142-allpower-sarkozy-allprime-sanders-lasserre-u3-and-3dcorners"
+lean_toolchain: "leanprover/lean4:v4.36.0"
+mathlib_dependency: false
+licenses:
+  code: "Apache-2.0"
+  documentation: "CC-BY-4.0"
+palomar:
+  challenge_file: "Challenge.lean"
+  solution_file: "Solution.lean"
+  comparator_config: "comparator.json"
+  verify_axioms_file: "VerifyAxioms.lean"
+  permitted_axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+results:
+  - id: "R374"
+    classification: "KNOWN_RESULT_FORMALIZED"
+    module: "Wave8Apex.AllPowerSarkozyCrown"
+  - id: "R375"
+    classification: "KNOWN_RESULT_FORMALIZED"
+    module: "Wave8Apex.AllPrimeSandersBogolyubov"
+  - id: "R376"
+    classification: "KNOWN_RESULT_FORMALIZED"
+    module: "Wave8Apex.AllPrimeFreimanRuzsaAndU3"
+  - id: "R377"
+    classification: "NEW_THEOREM"
+    module: "Wave8Apex.LasserreMomentU3Bridge"
+  - id: "R378"
+    classification: "NEW_THEOREM"
+    module: "Wave8Apex.All1Mod4ShannonAnd3DCorners"
+peer_reviewed: false

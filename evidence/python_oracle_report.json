@@ -1,0 +1,212 @@
+{
+  "all_passed": true,
+  "ast_zero_float_zero_div": {
+    "ok": true,
+    "ast_div_lines": [],
+    "float_literals": [],
+    "float_calls": []
+  },
+  "pillar1": {
+    "ok": true,
+    "weyl_checks": [
+      {
+        "k": 2,
+        "E_FS_pow": 16,
+        "weyl_slope": 2,
+        "ok": true
+      },
+      {
+        "k": 3,
+        "E_FS_pow": 32,
+        "weyl_slope": 12,
+        "ok": true
+      },
+      {
+        "k": 4,
+        "E_FS_pow": 64,
+        "weyl_slope": 144,
+        "ok": true
+      },
+      {
+        "k": 5,
+        "E_FS_pow": 128,
+        "weyl_slope": 2880,
+        "ok": true
+      }
+    ],
+    "witness_size": 4
+  },
+  "pillars2_and_3": {
+    "ok": true,
+    "exact_r3_F5": 2,
+    "f5_quadratic_phase_pairs_checked": 625
+  },
+  "pillar4_b23": {
+    "ok": true,
+    "convex_separation_pairs_checked": 74,
+    "deg3_4ap_u2_checks": [
+      {
+        "p": 5,
+        "card": 3,
+        "R": 8,
+        "u2_norm4": 1750
+      },
+      {
+        "p": 7,
+        "card": 4,
+        "R": 18,
+        "u2_norm4": 8232
+      },
+      {
+        "p": 11,
+        "card": 6,
+        "R": 50,
+        "u2_norm4": 119790
+      }
+    ],
+    "deg4_5ap_u3_checks": [
+      {
+        "p": 5,
+        "card": 4,
+        "R5": 520,
+        "u3_norm8": 80000
+      }
+    ]
+  },
+  "pillar5": {
+    "ok": true,
+    "shannon_1mod4_cycles_verified": 30,
+    "key_shannon_records": [
+      {
+        "n": 17,
+        "M": 289,
+        "c1": 4,
+        "c2": 17,
+        "c3": 68,
+        "code_size": 24137569,
+        "hales_d2_pow4": 21381376,
+        "margin": 2756193
+      },
+      {
+        "n": 21,
+        "M": 682,
+        "c1": 5,
+        "c2": 26,
+        "c3": 130,
+        "code_size": 132636042,
+        "hales_d2_pow4": 121550625,
+        "margin": 11085417
+      },
+      {
+        "n": 25,
+        "M": 1387,
+        "c1": 6,
+        "c2": 37,
+        "c3": 224,
+        "code_size": 541796875,
+        "hales_d2_pow4": 506250000,
+        "margin": 35546875
+      },
+      {
+        "n": 29,
+        "M": 2537,
+        "c1": 7,
+        "c2": 50,
+        "c3": 354,
+        "code_size": 1794371897,
+        "hales_d2_pow4": 1698181681,
+        "margin": 96190216
+      },
+      {
+        "n": 105,
+        "M": 465465,
+        "c1": 26,
+        "c2": 682,
+        "c3": 17739,
+        "code_size": 56577561665625,
+        "hales_d2_pow4": 55545718410000,
+        "margin": 1031843255625
+      },
+      {
+        "n": 109,
+        "M": 540776,
+        "c1": 27,
+        "c2": 735,
+        "c3": 19859,
+        "code_size": 76334945672936,
+        "hales_d2_pow4": 75017234240001,
+        "margin": 1317711432935
+      },
+      {
+        "n": 113,
+        "M": 625681,
+        "c1": 28,
+        "c2": 791,
+        "c3": 22148,
+        "code_size": 102015635877841,
+        "hales_d2_pow4": 100218038722816,
+        "margin": 1797597155025
+      },
+      {
+        "n": 117,
+        "M": 719316,
+        "c1": 29,
+        "c2": 848,
+        "c3": 24592,
+        "code_size": 134791705234836,
+        "hales_d2_pow4": 132536481977601,
+        "margin": 2255223257235
+      },
+      {
+        "n": 121,
+        "M": 823102,
+        "c1": 30,
+        "c2": 907,
+        "c3": 27218,
+        "code_size": 176439223668862,
+        "hales_d2_pow4": 173630693610000,
+        "margin": 2808530058862
+      },
+      {
+        "n": 125,
+        "M": 937750,
+        "c1": 31,
+        "c2": 968,
+        "c3": 30024,
+        "code_size": 228942871093750,
+        "hales_d2_pow4": 225468994140625,
+        "margin": 3473876953125
+      },
+      {
+        "n": 129,
+        "M": 1065024,
+        "c1": 32,
+        "c2": 1032,
+        "c3": 33024,
+        "code_size": 294929514414144,
+        "hales_d2_pow4": 290374686867456,
+        "margin": 4554827546688
+      },
+      {
+        "n": 133,
+        "M": 1203683,
+        "c1": 33,
+        "c2": 1097,
+        "c3": 36201,
+        "code_size": 376633278555443,
+        "hales_d2_pow4": 371075535949041,
+        "margin": 5557742606402
+      }
+    ],
+    "corners3d_witnesses": {
+      "Z3": 18,
+      "F2Sq": 48,
+      "Z4": 42
+    },
+    "order4_2d_tie": {
+      "Z4": 8,
+      "F2Sq": 8
+    }
+  },
+  "tamper_test_caught": true
+}

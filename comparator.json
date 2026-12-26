@@ -1,0 +1,30 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Wave8ApexChallenge.spec_furstenberg_sarkozy_all_k_quantitative_Z",
+    "Wave8ApexChallenge.spec_furstenberg_sarkozy_all_k_density_zero",
+    "Wave8ApexChallenge.spec_furstenberg_sarkozy_cubic_and_quartic_Z",
+    "Wave8ApexChallenge.spec_sanders_quasipolynomial_bogolyubov_ruzsa_fp",
+    "Wave8ApexChallenge.spec_meshulam_1995_r3_fpn",
+    "Wave8ApexChallenge.spec_plunnecke_ruzsa_fp",
+    "Wave8ApexChallenge.spec_sanders_quasipolynomial_freiman_ruzsa_fp",
+    "Wave8ApexChallenge.spec_op13_quasipolynomial_u3_linearization_fp",
+    "Wave8ApexChallenge.spec_op13_odd_prime_quadratic_phase_integration",
+    "Wave8ApexChallenge.spec_convex_hierarchy_strict_separation_all_k_all_prime",
+    "Wave8ApexChallenge.spec_gowers_u2_le_u3_and_gvn",
+    "Wave8ApexChallenge.spec_lasserre_deg3_4ap_forces_u2_zp",
+    "Wave8ApexChallenge.spec_lasserre_deg4_5ap_forces_u3_zp",
+    "Wave8ApexChallenge.spec_shannon_d8_beats_hales_all_1mod4",
+    "Wave8ApexChallenge.spec_shannon_d8_c105_and_7_records",
+    "Wave8ApexChallenge.spec_corners3d_five_corner_parity_obstruction",
+    "Wave8ApexChallenge.spec_exact_corners3d_z2_and_z3",
+    "Wave8ApexChallenge.spec_order4_2d_tie_vs_3d_split"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": false
+}

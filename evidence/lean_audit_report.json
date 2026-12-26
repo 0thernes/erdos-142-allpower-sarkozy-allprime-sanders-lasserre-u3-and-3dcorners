@@ -1,0 +1,179 @@
+{
+  "scan": {
+    "files_scanned": [
+      {
+        "file": "Challenge.lean",
+        "lines": 220,
+        "role": "challenge_spec"
+      },
+      {
+        "file": "Solution.lean",
+        "lines": 216,
+        "decls": 18,
+        "role": "proof_module"
+      },
+      {
+        "file": "VerifyAxioms.lean",
+        "lines": 90,
+        "decls": 0,
+        "role": "proof_module"
+      },
+      {
+        "file": "Wave8Apex/All1Mod4ShannonAnd3DCorners.lean",
+        "lines": 2218,
+        "decls": 60,
+        "role": "proof_module"
+      },
+      {
+        "file": "Wave8Apex/AllPowerSarkozyCrown.lean",
+        "lines": 3040,
+        "decls": 66,
+        "role": "proof_module"
+      },
+      {
+        "file": "Wave8Apex/AllPowerSarkozyZ.lean",
+        "lines": 2227,
+        "decls": 29,
+        "role": "proof_module"
+      },
+      {
+        "file": "Wave8Apex/AllPowerWeylArcs.lean",
+        "lines": 1820,
+        "decls": 20,
+        "role": "proof_module"
+      },
+      {
+        "file": "Wave8Apex/AllPrimeFreimanRuzsaAndU3.lean",
+        "lines": 2304,
+        "decls": 66,
+        "role": "proof_module"
+      },
+      {
+        "file": "Wave8Apex/AllPrimeKhintchineChang.lean",
+        "lines": 2416,
+        "decls": 104,
+        "role": "proof_module"
+      },
+      {
+        "file": "Wave8Apex/AllPrimeMeshulam.lean",
+        "lines": 1466,
+        "decls": 12,
+        "role": "proof_module"
+      },
+      {
+        "file": "Wave8Apex/AllPrimeSandersBogolyubov.lean",
+        "lines": 2571,
+        "decls": 39,
+        "role": "proof_module"
+      },
+      {
+        "file": "Wave8Apex/ExactRat.lean",
+        "lines": 645,
+        "decls": 107,
+        "role": "proof_module"
+      },
+      {
+        "file": "Wave8Apex/FpVectorSpace.lean",
+        "lines": 2368,
+        "decls": 98,
+        "role": "proof_module"
+      },
+      {
+        "file": "Wave8Apex/LasserreMomentU3Bridge.lean",
+        "lines": 3110,
+        "decls": 85,
+        "role": "proof_module"
+      },
+      {
+        "file": "Wave8Apex/NonVacuityAndControls.lean",
+        "lines": 253,
+        "decls": 11,
+        "role": "proof_module"
+      },
+      {
+        "file": "Wave8Apex/RationalDFT.lean",
+        "lines": 1302,
+        "decls": 42,
+        "role": "proof_module"
+      },
+      {
+        "file": "Wave8Apex/RationalFourier.lean",
+        "lines": 2544,
+        "decls": 65,
+        "role": "proof_module"
+      },
+      {
+        "file": "Wave8Apex/WeylDifferencing.lean",
+        "lines": 1932,
+        "decls": 90,
+        "role": "proof_module"
+      },
+      {
+        "file": "Wave8Apex.lean",
+        "lines": 19,
+        "decls": 0,
+        "role": "proof_module"
+      }
+    ],
+    "total_lines": 30761,
+    "total_decls": 912,
+    "forbidden_findings": []
+  },
+  "challenge_solution_parity": {
+    "challenge_lines": 220,
+    "challenge_bytes": 10847,
+    "within_palomar_limits": true,
+    "challenge_theorems": [
+      "spec_furstenberg_sarkozy_all_k_quantitative_Z",
+      "spec_furstenberg_sarkozy_all_k_density_zero",
+      "spec_furstenberg_sarkozy_cubic_and_quartic_Z",
+      "spec_sanders_quasipolynomial_bogolyubov_ruzsa_fp",
+      "spec_meshulam_1995_r3_fpn",
+      "spec_plunnecke_ruzsa_fp",
+      "spec_sanders_quasipolynomial_freiman_ruzsa_fp",
+      "spec_op13_quasipolynomial_u3_linearization_fp",
+      "spec_op13_odd_prime_quadratic_phase_integration",
+      "spec_convex_hierarchy_strict_separation_all_k_all_prime",
+      "spec_gowers_u2_le_u3_and_gvn",
+      "spec_lasserre_deg3_4ap_forces_u2_zp",
+      "spec_lasserre_deg4_5ap_forces_u3_zp",
+      "spec_shannon_d8_beats_hales_all_1mod4",
+      "spec_shannon_d8_c105_and_7_records",
+      "spec_corners3d_five_corner_parity_obstruction",
+      "spec_exact_corners3d_z2_and_z3",
+      "spec_order4_2d_tie_vs_3d_split"
+    ],
+    "solution_theorems": [
+      "spec_furstenberg_sarkozy_all_k_quantitative_Z",
+      "spec_furstenberg_sarkozy_all_k_density_zero",
+      "spec_furstenberg_sarkozy_cubic_and_quartic_Z",
+      "spec_sanders_quasipolynomial_bogolyubov_ruzsa_fp",
+      "spec_meshulam_1995_r3_fpn",
+      "spec_plunnecke_ruzsa_fp",
+      "spec_sanders_quasipolynomial_freiman_ruzsa_fp",
+      "spec_op13_quasipolynomial_u3_linearization_fp",
+      "spec_op13_odd_prime_quadratic_phase_integration",
+      "spec_convex_hierarchy_strict_separation_all_k_all_prime",
+      "spec_gowers_u2_le_u3_and_gvn",
+      "spec_lasserre_deg3_4ap_forces_u2_zp",
+      "spec_lasserre_deg4_5ap_forces_u3_zp",
+      "spec_shannon_d8_beats_hales_all_1mod4",
+      "spec_shannon_d8_c105_and_7_records",
+      "spec_corners3d_five_corner_parity_obstruction",
+      "spec_exact_corners3d_z2_and_z3",
+      "spec_order4_2d_tie_vs_3d_split"
+    ],
+    "missing_in_solution": []
+  },
+  "axioms_summary": {
+    "ok": true,
+    "count": 62,
+    "disallowed": []
+  },
+  "live_tamper_test": {
+    "ok": true,
+    "returncode": 1,
+    "stderr_snippet": "<tamper_test.lean>:1:56: error: Tactic `decide` proved that the proposition\n  1 = 2\nis false"
+  },
+  "all_passed": true
+}
